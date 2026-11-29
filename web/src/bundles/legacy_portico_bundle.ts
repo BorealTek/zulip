@@ -6,3 +6,5 @@ import "../portico/tippyjs.ts";
 import "../../third/bootstrap/css/bootstrap.portico.css";
 import "../../styles/portico/legacy_portico_styles_bundle.css";
 import "tippy.js/dist/tippy.css";
+// TreeScout (BorealTek fork) brand overrides for logged-out pages — imported last so they win.
+import "../../styles/portico/treescout_portico.css";

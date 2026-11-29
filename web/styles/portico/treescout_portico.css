@@ -1,0 +1,34 @@
+/* ============================================================================
+   TreeScout brand overrides for Zulip's logged-out "portico" pages (login,
+   registration, etc.) — BorealTek fork.
+   ----------------------------------------------------------------------------
+   Imported LAST in web/src/bundles/legacy_portico_bundle.ts so these win over
+   portico_variables.css at equal specificity. Token-based and isolated to this
+   file, so rebases onto new Zulip releases stay cheap.
+
+   Recolours the action buttons (Log in / Sign up) and links to the Deep Forest
+   greens. It does NOT change layout, the white login card, or page background,
+   so nothing can shift out of place. Portico pages are light-only in Zulip, so
+   single-value tokens are correct here (unlike the app's light-dark() tokens).
+
+   First pass — still to be visually verified on a built server; see
+   treescout/README.md. Token names verified against
+   web/styles/portico/portico_variables.css in Zulip 13.3.
+   ========================================================================== */
+
+:root {
+  /* Action buttons (Log in / Sign up / Continue). */
+  --color-action-button: hsl(142deg 71% 40%);
+  --color-action-button-hover: hsl(142deg 72% 34%);
+  --color-action-button-active: hsl(142deg 72% 29%);
+  --color-action-button-subtle-hover: hsl(142deg 60% 96%);
+  --color-action-button-subtle-active: hsl(142deg 55% 92%);
+
+  /* Links, including the auth-provider links. */
+  --color-link: hsl(142deg 72% 33%);
+  --color-link-hover: hsl(142deg 72% 40%);
+  --color-link-portico-auth: hsl(142deg 72% 33%);
+  --color-link-portico-auth-hover: hsl(142deg 72% 24%);
+  --color-link-underline: hsl(142deg 72% 33% / 30%);
+  --color-link-underline-hover: hsl(142deg 72% 40%);
+}
