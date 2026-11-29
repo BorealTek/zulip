@@ -1,0 +1,64 @@
+/* ============================================================================
+   TreeScout brand overrides for the Zulip web app (BorealTek fork).
+   ----------------------------------------------------------------------------
+   Imported LAST in web/src/bundles/app.ts so these win over upstream at equal
+   specificity. Kept in one isolated file so rebases onto new Zulip releases
+   stay cheap: upstream never touches this file; only re-check the variable
+   names here if a release renames a token.
+
+   Recolours Zulip's design tokens to the Deep Forest palette. Deliberately does
+   NOT touch --color-background or text colors, so readability is unchanged.
+   Verified against Zulip 13.3 web/styles/app_variables.css.
+   ========================================================================== */
+
+:root {
+  --ts-green-ink: hsl(142deg 72% 29%);
+  --ts-green: hsl(142deg 71% 40%);
+  --ts-green-500: hsl(142deg 71% 45%);
+  --ts-green-bright: hsl(142deg 69% 56%);
+  --ts-lime: hsl(83deg 78% 55%);
+
+  /* Links */
+  --color-text-link: light-dark(hsl(142deg 72% 31%), var(--ts-green-bright));
+  --color-text-link-hover: light-dark(hsl(142deg 72% 38%), hsl(142deg 69% 66%));
+  --color-text-link-active: light-dark(hsl(142deg 72% 24%), var(--ts-green-bright));
+  --color-markdown-link: light-dark(hsl(142deg 72% 33%), var(--ts-green-bright));
+  --color-text-url: light-dark(hsl(142deg 72% 33%), var(--ts-green-bright));
+
+  /* Primary / brand / send buttons */
+  --color-background-brand-solid-action-button: light-dark(var(--ts-green), hsl(142deg 64% 34%));
+  --color-compose-send-button-background: light-dark(var(--ts-green), hsl(142deg 64% 34%));
+  --color-background-animated-button-hover: var(--ts-green-500);
+
+  /* Unread markers & counters */
+  --color-unread-marker: var(--ts-green-500);
+  --color-background-unread-counter-prominent: light-dark(hsl(142deg 60% 40% / 88%), hsl(142deg 45% 38%));
+  --color-background-unread-counter-normal: light-dark(hsl(142deg 45% 40% / 22%), hsl(142deg 40% 50% / 35%));
+  --color-background-unread-counter-dot: light-dark(hsl(142deg 60% 38%), hsl(142deg 50% 60%));
+
+  /* Selected channel / navigation */
+  --color-background-active-narrow-filter: light-dark(hsl(141deg 78% 88%), hsl(142deg 55% 18%));
+  --color-background-navigation-item-hover: light-dark(hsl(142deg 71% 45% / 10%), hsl(142deg 71% 60% / 18%));
+  --color-left-sidebar-navigation-icon: light-dark(hsl(142deg 55% 38%), hsl(142deg 50% 60%));
+
+  /* Focus ring */
+  --color-outline-focus: hsl(142deg 60% 44%);
+}
+
+/* A few tokens Zulip re-declares in its dark theme block (higher specificity
+   than :root); pin the dark greens so they stay green in dark mode too. */
+:root.dark-theme {
+  --color-text-link: var(--ts-green-bright);
+  --color-text-link-hover: hsl(142deg 69% 66%);
+  --color-markdown-link: var(--ts-green-bright);
+  --color-background-brand-solid-action-button: hsl(142deg 64% 34%);
+  --color-compose-send-button-background: hsl(142deg 64% 34%);
+}
+@media (prefers-color-scheme: dark) {
+  :root.color-scheme-automatic {
+    --color-text-link: var(--ts-green-bright);
+    --color-markdown-link: var(--ts-green-bright);
+    --color-background-brand-solid-action-button: hsl(142deg 64% 34%);
+    --color-compose-send-button-background: hsl(142deg 64% 34%);
+  }
+}

@@ -60,6 +60,8 @@ import "../../styles/print.css";
 import "../../styles/inbox.css";
 import "../../styles/color_picker.css";
 import "../../styles/animate.css";
+// TreeScout (BorealTek fork) brand overrides — imported last so they win.
+import "../../styles/treescout.css";
 import "@uppy/core/css/style.min.css";
 import "@uppy/image-editor/css/style.min.css";
 
