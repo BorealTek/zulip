@@ -53,9 +53,10 @@ release tag instead of our branch:
 - **Does:** recolour the web app's accent tokens to Deep Forest green (in the build, so it survives upgrades —
   the old nginx `sub_filter` injection from `treescout-zulip-brand` is now redundant; run its `--uninstall` if
   you had installed it).
-- **Login / portico pages:** a first pass recolours the action buttons (Log in / Sign up) and links to green,
-  token-based and layout-safe. It leaves the white card and page background stock on purpose. **Verify it on a
-  built server** before going further; a bolder backdrop (forest page + branded card) is a possible next step
-  once confirmed.
+- **Login page:** green buttons/links (token-based, safe) **plus** a bolder forest backdrop with a lime-accented
+  white card, scoped to `.login-page`. The backdrop is **layout-touching and unverified** — on the first build,
+  check the seam where the portico header meets the page, that `min-height: 100vh` adds no second scrollbar, and
+  that the "Log in to Zulip" heading reads on the green. If it doesn't land, delete the "Bolder login backdrop"
+  section of `web/styles/portico/treescout_portico.css` to fall back to the safe recolour.
 - **Still runtime, not in the fork:** custom **emoji** (upload via the `treescout-zulip-brand` API sync) and the
   **org icon + wide logos** (one-time upload in Organization settings). Those don't belong in the source tree.

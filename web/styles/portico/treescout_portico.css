@@ -32,3 +32,34 @@
   --color-link-underline: hsl(142deg 72% 33% / 30%);
   --color-link-underline-hover: hsl(142deg 72% 40%);
 }
+
+/* ----------------------------------------------------------------------------
+   Bolder login backdrop. Scoped to .login-page ONLY (not register/marketing/
+   help portico pages). A forest page behind the white card, a light heading so
+   it stays readable, and a lime accent on the card.
+
+   UNVERIFIED on a built server — this is the layout-touching part. Two things
+   to check when you build: (1) Zulip renders the portico header ABOVE
+   .login-page, so that strip keeps its default background — review the seam;
+   (2) min-height: 100vh fills the viewport for the backdrop, confirm it doesn't
+   introduce a second scrollbar under the header. The org info and the form sit
+   inside .white-box, so their text stays on white and is unaffected.
+   ---------------------------------------------------------------------------- */
+.login-page {
+  min-height: 100vh;
+  background-color: hsl(162deg 84% 16%);
+  background-image:
+    radial-gradient(1100px 520px at 50% -10%, hsl(142deg 71% 45% / 25%), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 13 39 26 35 26 42 37 37 37 45 47 35 47 35 53 29 53 29 47 19 47 27 37 22 37 29 26 25 26Z' fill='%23ffffff' fill-opacity='0.045'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, repeat;
+}
+
+.login-page .get-started {
+  /* Readable on the forest backdrop (the default hsl(0deg 0% 40%) is not). */
+  color: hsl(146deg 60% 90%);
+}
+
+.login-page .white-box {
+  border-top: 3px solid hsl(83deg 78% 55%);
+  box-shadow: 0 18px 50px -24px hsl(162deg 84% 8% / 70%);
+}

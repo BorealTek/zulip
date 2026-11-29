@@ -12,7 +12,7 @@ the self-hosted server straight from git.
 | Change | Where | Status |
 |---|---|---|
 | Web-app accent recolour (Deep Forest green) | `web/styles/treescout.css` + import in `web/src/bundles/app.ts` | ✅ shipped |
-| Login / portico page recolour (buttons + links) | `web/styles/portico/treescout_portico.css` + import in `web/src/bundles/legacy_portico_bundle.ts` | 🔶 first pass — verify on a built server, then consider a bolder backdrop |
+| Login page: green buttons/links + forest backdrop | `web/styles/portico/treescout_portico.css` + import in `web/src/bundles/legacy_portico_bundle.ts` | 🔶 unverified — review on a built server (the backdrop is layout-touching) |
 
 Everything TreeScout lives in dedicated files (this `treescout/` directory and `web/styles/treescout.css`) so
 rebasing onto new Zulip releases stays cheap. Custom emoji and the org logos are applied at runtime (see the
