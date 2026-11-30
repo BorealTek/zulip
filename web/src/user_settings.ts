@@ -71,6 +71,7 @@ export const user_settings_schema = z.object({
     starred_message_counts: z.boolean(),
     timezone: z.string(),
     translate_emoticons: z.boolean(),
+    treescout_accent_theme: z.number(),
     twenty_four_hour_time: z.boolean(),
     user_list_style: z.number(),
     web_animate_image_previews: z.enum(["always", "on_hover", "never"]),

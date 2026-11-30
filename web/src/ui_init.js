@@ -162,6 +162,7 @@ import * as tippyjs from "./tippyjs.ts";
 import * as topic_list from "./topic_list.ts";
 import * as topic_popover from "./topic_popover.ts";
 import * as transmit from "./transmit.ts";
+import * as treescout_theme from "./treescout_theme.ts";
 import * as typeahead_helper from "./typeahead_helper.ts";
 import * as typing from "./typing.ts";
 import * as unread from "./unread.ts";
@@ -725,6 +726,7 @@ export async function initialize_everything(state_data) {
     presence.initialize(state_data.presence);
     settings_preferences.initialize();
     settings_notifications.initialize();
+    treescout_theme.initialize();
     settings_realm_user_settings_defaults.initialize();
     settings_panel_menu.initialize();
     settings_sections.initialize();
