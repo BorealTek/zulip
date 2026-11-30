@@ -85,6 +85,21 @@ class UserBaseSettings(models.Model):
     COLOR_SCHEME_CHOICES = [COLOR_SCHEME_AUTOMATIC, COLOR_SCHEME_DARK, COLOR_SCHEME_LIGHT]
     color_scheme = models.PositiveSmallIntegerField(default=COLOR_SCHEME_AUTOMATIC)
 
+    # TreeScout accent theme: the palette the web app's accents are tinted with.
+    TREESCOUT_ACCENT_FOREST = 1
+    TREESCOUT_ACCENT_OCEAN = 2
+    TREESCOUT_ACCENT_INDIGO = 3
+    TREESCOUT_ACCENT_BERRY = 4
+    TREESCOUT_ACCENT_AMBER = 5
+    TREESCOUT_ACCENT_THEME_CHOICES = [
+        TREESCOUT_ACCENT_FOREST,
+        TREESCOUT_ACCENT_OCEAN,
+        TREESCOUT_ACCENT_INDIGO,
+        TREESCOUT_ACCENT_BERRY,
+        TREESCOUT_ACCENT_AMBER,
+    ]
+    treescout_accent_theme = models.PositiveSmallIntegerField(default=TREESCOUT_ACCENT_FOREST)
+
     # Information density is established through
     # adjustments to the font size and line height.
     WEB_FONT_SIZE_PX_COMPACT = 14
@@ -378,6 +393,7 @@ class UserBaseSettings(models.Model):
         send_stream_typing_notifications=bool,
         starred_message_counts=bool,
         translate_emoticons=bool,
+        treescout_accent_theme=int,
         twenty_four_hour_time=bool,
         user_list_style=int,
         web_animate_image_previews=str,
