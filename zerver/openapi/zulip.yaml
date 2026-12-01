@@ -15918,6 +15918,25 @@ paths:
                     - 2
                     - 3
                   example: 1
+                treescout_accent_theme:
+                  description: |
+                    The accent palette selected by the user for the TreeScout web app.
+
+                    - 1 - Deep Forest
+                    - 2 - Ocean
+                    - 3 - Indigo
+                    - 4 - Berry
+                    - 5 - Amber
+
+                    **Changes**: New in the TreeScout fork.
+                  type: integer
+                  enum:
+                    - 1
+                    - 2
+                    - 3
+                    - 4
+                    - 5
+                  example: 1
                 user_list_style:
                   description: |
                     The style selected by the user for the right sidebar user list.
@@ -16319,6 +16338,8 @@ paths:
               left_side_userlist:
                 contentType: application/json
               demote_inactive_streams:
+                contentType: application/json
+              treescout_accent_theme:
                 contentType: application/json
               user_list_style:
                 contentType: application/json
@@ -20111,6 +20132,25 @@ paths:
                               - 1 - Automatic
                               - 2 - Always
                               - 3 - Never
+                          treescout_accent_theme:
+                            description: |
+                              The accent palette selected by the user for the TreeScout web app.
+
+                              - 1 - Deep Forest
+                              - 2 - Ocean
+                              - 3 - Indigo
+                              - 4 - Berry
+                              - 5 - Amber
+
+                              **Changes**: New in the TreeScout fork.
+                            type: integer
+                            enum:
+                              - 1
+                              - 2
+                              - 3
+                              - 4
+                              - 5
+                            example: 1
                           user_list_style:
                             type: integer
                             description: |
@@ -22548,6 +22588,25 @@ paths:
                               - 1 - Automatic
                               - 2 - Always
                               - 3 - Never
+                          treescout_accent_theme:
+                            description: |
+                              The accent palette selected by the user for the TreeScout web app.
+
+                              - 1 - Deep Forest
+                              - 2 - Ocean
+                              - 3 - Indigo
+                              - 4 - Berry
+                              - 5 - Amber
+
+                              **Changes**: New in the TreeScout fork.
+                            type: integer
+                            enum:
+                              - 1
+                              - 2
+                              - 3
+                              - 4
+                              - 5
+                            example: 1
                           user_list_style:
                             type: integer
                             description: |
@@ -23911,6 +23970,25 @@ paths:
                     - 2
                     - 3
                   example: 1
+                treescout_accent_theme:
+                  description: |
+                    The accent palette selected by the user for the TreeScout web app.
+
+                    - 1 - Deep Forest
+                    - 2 - Ocean
+                    - 3 - Indigo
+                    - 4 - Berry
+                    - 5 - Amber
+
+                    **Changes**: New in the TreeScout fork.
+                  type: integer
+                  enum:
+                    - 1
+                    - 2
+                    - 3
+                    - 4
+                    - 5
+                  example: 1
                 user_list_style:
                   description: |
                     The style selected by the user for the right sidebar user list.
@@ -24398,6 +24476,8 @@ paths:
               left_side_userlist:
                 contentType: application/json
               demote_inactive_streams:
+                contentType: application/json
+              treescout_accent_theme:
                 contentType: application/json
               user_list_style:
                 contentType: application/json

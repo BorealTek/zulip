@@ -96,6 +96,7 @@ import * as stream_ui_updates from "./stream_ui_updates.ts";
 import * as sub_store from "./sub_store.ts";
 import * as submessage from "./submessage.ts";
 import * as theme from "./theme.ts";
+import * as treescout_theme from "./treescout_theme.ts";
 import {group_setting_value_schema} from "./types.ts";
 import * as typing_events from "./typing_events.ts";
 import * as unread_ops from "./unread_ops.ts";
@@ -1000,6 +1001,7 @@ export function dispatch_normal_event(event) {
                 "starred_message_counts",
                 "timezone",
                 "translate_emoticons",
+                "treescout_accent_theme",
                 "twenty_four_hour_time",
                 "user_list_style",
                 "web_animate_image_previews",
@@ -1095,6 +1097,9 @@ export function dispatch_normal_event(event) {
                     requestAnimationFrame(() => {
                         theme.set_theme_and_update(event.value);
                     });
+                    break;
+                case "treescout_accent_theme":
+                    treescout_theme.apply_accent_theme(event.value);
                     break;
                 case "starred_message_counts":
                     starred_messages_ui.rerender_ui();

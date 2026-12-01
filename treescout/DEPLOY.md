@@ -25,9 +25,19 @@ As root on the host:
 /home/zulip/deployments/current/scripts/upgrade-zulip-from-git treescout
 ```
 
-This fetches `treescout`, **builds the frontend with webpack**, runs any DB migrations (none in this change),
-and restarts services. The first deploy is low-risk: `treescout` is byte-for-byte 13.3 plus our one CSS file,
-so nothing but the accent colors changes.
+This fetches `treescout`, **builds the frontend with webpack**, runs any DB migrations, and restarts services.
+
+**This branch includes one DB migration** (`0816_userbasesettings_treescout_accent_theme`) for the per-user
+accent-theme setting — see the accent-picker note below. The migration only adds two columns (one on
+`userprofile`, one on `realmuserdefault`), each with a constant default of `1`, which modern PostgreSQL adds
+as a metadata-only change without rewriting the table — so it is fast and backward-compatible. It is still a
+schema change, so **back up the database before the first deploy**, e.g.
+
+```bash
+su zulip -c 'pg_dump -Fc zulip > /home/zulip/zulip-predeploy-$(date +%F).dump'
+```
+Beyond that migration, the diff over stock 13.3 is the accent CSS, the per-user setting (model + settings view),
+and the in-app picker (`web/src/treescout_theme.ts`); it does not touch message handling or auth.
 
 ### Before the first run
 
@@ -53,6 +63,11 @@ release tag instead of our branch:
 - **Does:** recolour the web app's accent tokens to Deep Forest green (in the build, so it survives upgrades —
   the old nginx `sub_filter` injection from `treescout-zulip-brand` is now redundant; run its `--uninstall` if
   you had installed it).
+- **Per-user accent picker:** a floating control (bottom-left) lets each user switch the accent palette between
+  Forest/Ocean/Indigo/Berry/Amber. The choice is a synced per-user setting (`UserProfile.treescout_accent_theme`,
+  the migration above), so it persists across reloads and devices. After deploy, verify the picker renders,
+  switches all five palettes, and survives a reload on a second browser. Changing it on one device repaints
+  other open sessions live.
 - **Login page:** green buttons/links (token-based, safe) **plus** a bolder forest backdrop with a lime-accented
   white card, scoped to `.login-page`. The backdrop is **layout-touching and unverified** — on the first build,
   check the seam where the portico header meets the page, that `min-height: 100vh` adds no second scrollbar, and
