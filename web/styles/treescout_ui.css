@@ -1,0 +1,167 @@
+/* ============================================================================
+   TreeScout UI refresh for the Zulip web app (BorealTek fork).
+   ----------------------------------------------------------------------------
+   A MODERATE, Slack-like visual pass: airier spacing, rounded modern corners,
+   a cleaner type feel, an elevated compose box, and subtle hover affordances.
+   VISUAL ONLY — no layout geometry is touched (no width/height/display/
+   position/flex/grid/float/offsets/z-index/overflow). Interior spacing
+   (padding/margin/gap) IS intentionally adjusted for the airier feel: the
+   "no geometry" rule bars widths/heights/positioning/flow-structure, not
+   spacing.
+
+   Imported LAST in web/src/bundles/app.ts (right after treescout.css) so these
+   rules win over upstream at equal specificity — the same trick treescout.css
+   uses. Kept isolated so rebases onto new Zulip releases stay cheap.
+
+   Accent COLORS (links/buttons/hues) are owned by treescout.css and are NOT
+   touched here. We only add NEUTRAL backgrounds/borders/shadows and subtle
+   hover tints, expressed with light-dark() so both themes read correctly
+   (Zulip sets `color-scheme: light|dark`, which light-dark() follows — the
+   same mechanism treescout.css relies on, so no per-theme blocks are needed
+   for our own additions).
+
+   Selectors/vars verified against Zulip 13.3 web/styles/*.css.
+   ========================================================================== */
+
+/* ---- shared neutral tokens for this refresh (no accent hues) ---- */
+:root {
+  /* Rounded, modern corner scale. */
+  --ts-ui-radius-control: 8px;   /* inputs, buttons, search */
+  --ts-ui-radius-surface: 10px;  /* popovers, menus, modals, cards */
+
+  /* Soft, diffuse elevation shadows. */
+  --ts-ui-shadow-elevated: 0 6px 20px light-dark(hsl(0deg 0% 0% / 12%), hsl(0deg 0% 0% / 40%));
+  --ts-ui-shadow-compose:  0 -2px 14px light-dark(hsl(0deg 0% 0% / 10%), hsl(0deg 0% 0% / 36%));
+
+  /* Subtle neutral hover wash for message rows (translucent, theme-safe). */
+  --ts-ui-row-hover: light-dark(hsl(0deg 0% 0% / 4%), hsl(0deg 0% 100% / 5%));
+}
+
+/* ============================================================================
+   A. TYPOGRAPHY
+   A modern Slack-ish sans stack on the app base, plus font smoothing. Applied
+   on <body> (matches/overrides zulip.css `body { font-family: ... }` at equal
+   specificity). We do NOT touch --base-font-size-px or the base line-height
+   unitless vars — those are tied to Zulip's information-density setting.
+   ========================================================================== */
+body {
+  font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================================
+   B. INPUTS & SEARCH
+   Rounder corners and a touch more interior padding so fields feel airier.
+   The 1px outline/border already exists upstream (var-driven); we keep it.
+   ========================================================================== */
+:root {
+  /* Defaults are 6px / 4px (app_variables.css). Modest bump. */
+  --input-horizontal-padding: 8px;
+  --input-vertical-padding: 6px;
+}
+
+/* Match upstream specificity (.input-element-wrapper .input-element). */
+.input-element-wrapper .input-element {
+  border-radius: var(--ts-ui-radius-control);
+}
+
+/* Navbar search pill (upstream: #searchbox .navbar-search, radius 5px). */
+#searchbox .navbar-search {
+  border-radius: var(--ts-ui-radius-control);
+}
+
+/* ============================================================================
+   C. BUTTONS
+   Rounder corners and slightly more comfortable padding. Hover transition is
+   already defined upstream on .action-button, so we leave it alone.
+   NOTE: the upstream :active / :focus-visible states use `clip-path: inset(...
+   round 4px)`; during a press/focus the corner briefly reads at 4px rather
+   than 8px. clip-path is outside our allowed property set, so it is left as-is
+   (cosmetic, transient only).
+   ========================================================================== */
+.action-button {
+  border-radius: var(--ts-ui-radius-control);
+  padding: 0.3125em 0.75em; /* was 0.25em 0.625em */
+}
+
+/* ============================================================================
+   D. COMPOSE BOX — elevate it so it reads as a floating input like Slack.
+   #compose-content is the compose container (it sits fixed at the bottom, so
+   only the TOP corners are rounded). It already carries a 1px neutral border
+   (var --color-border-compose-content) and an inert box-shadow; we round the
+   top corners more and add a soft upward shadow. Geometry is untouched.
+   ========================================================================== */
+#compose-content {
+  border-radius: 12px 12px 0 0; /* was 9px 9px 0 0 */
+  box-shadow: var(--ts-ui-shadow-compose);
+}
+
+/* ============================================================================
+   E. MESSAGE LIST — Slack-style subtle rounded hover highlight, plus a touch
+   more vertical breathing room (padding only). We change ONLY padding on the
+   message box and never touch the recipient/topic bars.
+   .messagebox left/right padding stays at the upstream 5px/3px; we add a small
+   symmetric vertical pad. The hover wash is a translucent neutral that layers
+   over any row background (stream / DM / mention), so accent colors are safe.
+   ========================================================================== */
+.messagebox {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  border-radius: 6px; /* only visible once the hover wash below paints */
+}
+
+.message_row:hover .messagebox {
+  background-color: var(--ts-ui-row-hover);
+}
+
+/* ============================================================================
+   F. LEFT SIDEBAR — refined rounded hover pills.
+   .bottom_left_row is the interactive row for channels, topics, DMs, and the
+   navigation items; upstream rounds it to 4px on its hover/active states.
+   Bump to a rounder pill. (Section-header rows keep their 4px; their hover
+   radius lives on id-scoped selectors we deliberately leave alone.)
+   The sidebar's spacing/geometry vars are left untouched on this blind pass to
+   avoid misaligning the grid — see report.
+   ========================================================================== */
+.bottom_left_row {
+  border-radius: 6px; /* was 4px */
+}
+
+/* ============================================================================
+   G. POPOVERS / DROPDOWN MENUS / MODALS / CARDS
+   Unify to a slightly larger corner radius and a softer shadow.
+   ========================================================================== */
+.tippy-box[data-theme="popover-menu"],
+.tippy-box[data-theme="dropdown-widget"] {
+  border-radius: var(--ts-ui-radius-surface); /* was 6px */
+}
+
+/* Inner scroll container of the popover menu — match the outer radius so the
+   clipped corners line up. */
+.popover-menu {
+  border-radius: var(--ts-ui-radius-surface); /* was 6px */
+}
+
+.modal__container {
+  border-radius: var(--ts-ui-radius-surface); /* was 7px */
+  box-shadow: var(--ts-ui-shadow-elevated);
+}
+
+/* ============================================================================
+   H. SCROLLBARS — thin and subtle, in both themes.
+   We use ONLY the STANDARD properties `scrollbar-width` / `scrollbar-color`
+   (supported in current Firefox, Chrome 121+, and Safari 18.2+); older
+   browsers fall back to their default native scrollbars.
+   The `::-webkit-scrollbar*` pseudo-elements are intentionally OMITTED:
+   customizing the thumb/track requires also setting a `::-webkit-scrollbar`
+   width (otherwise the bar collapses to 0px and disappears in Chromium/
+   Safari), and setting that width would touch layout geometry — forbidden by
+   our guardrails.
+   ========================================================================== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: light-dark(hsl(0deg 0% 0% / 28%), hsl(0deg 0% 100% / 28%))
+    transparent;
+}
